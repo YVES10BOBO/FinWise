@@ -664,20 +664,26 @@ class SettingsScreen extends StatelessWidget {
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: Text(context.l10n.logout),
         content: Text(
           context.l10n.logoutConfirm,
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
-              // Close dialog first
-              Navigator.pop(context);
+              // Grab what's needed BEFORE the awaits. The dialog's context is
+              // gone once it closes, which used to cancel the trip to the
+              // login screen — the user saw "Logged out" and stayed put.
+              final navigator = Navigator.of(context, rootNavigator: true);
+              final messenger = ScaffoldMessenger.of(context);
+              final loggedOutText = context.l10n.loggedOut;
+
+              Navigator.pop(dialogContext);
 
               // Firebase logout + clear local cached profile/onboarding (avoid mixing users on same device)
               await FirebaseAuth.instance.signOut();
@@ -697,35 +703,27 @@ class SettingsScreen extends StatelessWidget {
               // should still be invited to protect their data.
               await prefs.remove('app_lock_prompt_shown');
 
-              if (context.mounted) {
-                // Show logout success message
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Row(
-                      children: [
-                        Icon(Icons.check_circle, color: Colors.white),
-                        SizedBox(width: 8),
-                        Text(context.l10n.loggedOut),
-                      ],
-                    ),
-                    backgroundColor: Colors.green.shade600,
-                    behavior: SnackBarBehavior.floating,
-                    duration: const Duration(seconds: 2),
+              if (!navigator.mounted) return;
+              // Straight to the login screen; the confirmation shows there,
+              // since the app-wide messenger outlives this screen.
+              navigator.pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const InitialScreen()),
+                (route) => false, // Remove all previous routes
+              );
+              messenger.showSnackBar(
+                SnackBar(
+                  content: Row(
+                    children: [
+                      const Icon(Icons.check_circle, color: Colors.white),
+                      const SizedBox(width: 8),
+                      Text(loggedOutText),
+                    ],
                   ),
-                );
-
-                // Small delay to show the message, then navigate
-                await Future.delayed(const Duration(milliseconds: 800));
-
-                if (context.mounted) {
-                  // Navigate to InitialScreen which will show login screen
-                  Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
-                    MaterialPageRoute(
-                        builder: (context) => const InitialScreen()),
-                    (route) => false, // Remove all previous routes
-                  );
-                }
-              }
+                  backgroundColor: Colors.green.shade600,
+                  behavior: SnackBarBehavior.floating,
+                  duration: const Duration(seconds: 2),
+                ),
+              );
             },
             style: TextButton.styleFrom(
               foregroundColor: AppTheme.expenseColor,

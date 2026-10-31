@@ -22,6 +22,20 @@ class TransactionProvider with ChangeNotifier {
   bool _hasMergedLocalIntoFirestore = false;
   final FirestoreTransactionService _firestore = FirestoreTransactionService();
 
+  /// Ids deleted on this device that a cloud snapshot may still contain. A
+  /// snapshot can arrive before a delete reaches the cache; without this the
+  /// item flashed back onto the screen, and "Clear all" looked like it
+  /// needed a second tap.
+  final Set<String> _deletedIds = {};
+
+  List<Transaction> _withoutPendingDeletes(List<Transaction> remote) {
+    if (_deletedIds.isEmpty) return remote;
+    final remoteIds = remote.map((x) => x.id).toSet();
+    // Gone from the snapshot means the delete has landed; stop tracking it.
+    _deletedIds.retainWhere(remoteIds.contains);
+    return remote.where((x) => !_deletedIds.contains(x.id)).toList();
+  }
+
   List<Transaction> get transactions => _transactions;
   bool get isLoading => _isLoading;
 
@@ -180,7 +194,8 @@ class TransactionProvider with ChangeNotifier {
         try {
           final remoteIds = remoteTransactions.map((t) => t.id).toSet();
           for (final tx in local) {
-            if (!remoteIds.contains(tx.id)) {
+            // Never re-upload something the user deleted meanwhile.
+            if (!remoteIds.contains(tx.id) && !_deletedIds.contains(tx.id)) {
               await _firestore.upsertTransaction(user.uid, tx);
             }
           }
@@ -189,7 +204,7 @@ class TransactionProvider with ChangeNotifier {
         }
       }
 
-      _transactions = remoteTransactions;
+      _transactions = _withoutPendingDeletes(remoteTransactions);
       _transactions.sort((a, b) => b.date.compareTo(a.date));
       _isLoading = false;
       notifyListeners();
@@ -351,6 +366,7 @@ class TransactionProvider with ChangeNotifier {
   }
 
   void removeTransaction(String id) {
+    _deletedIds.add(id);
     _transactions.removeWhere((t) => t.id == id);
     _saveTransactions();
     notifyListeners();
@@ -369,9 +385,19 @@ class TransactionProvider with ChangeNotifier {
   Future<void> clearAllTransactions() async {
     final ids = _transactions.map((t) => t.id).toList(growable: false);
 
+    // Send the cloud delete FIRST, before any await — a sync snapshot that
+    // arrived in the gap used to put everything back on screen.
+    _deletedIds.addAll(ids);
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null && ids.isNotEmpty) {
+      _firestore.deleteTransactions(user.uid, ids).catchError((e) {
+        if (kDebugMode) debugPrint('Firestore bulk delete failed: $e');
+      });
+    }
+
     _transactions = [];
-    await _saveTransactions();
     notifyListeners();
+    await _saveTransactions();
 
     // Also drop any pending SMS-detected slots so they don't immediately
     // repopulate the list on the next refresh tick.
@@ -385,13 +411,6 @@ class TransactionProvider with ChangeNotifier {
         await prefs.remove(k);
       }
     } catch (_) {}
-
-    final user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
-      for (final id in ids) {
-        _firestore.deleteTransaction(user.uid, id);
-      }
-    }
   }
 
   List<Transaction> getRecentTransactions(int count) {

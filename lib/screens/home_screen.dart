@@ -15,7 +15,6 @@ import '../widgets/financial_health_score.dart';
 import '../widgets/savings_rate_card.dart';
 import '../widgets/ai_tip_card.dart';
 import '../widgets/top_spending_categories_widget.dart';
-import '../widgets/home_banner_ad.dart';
 import '../providers/transaction_provider.dart';
 import '../providers/goal_provider.dart';
 import '../providers/income_provider.dart';
@@ -245,8 +244,6 @@ class HomeScreen extends StatelessWidget {
                         },
                       ),
                     )),
-
-                const HomeBannerAd(),
 
                 const SizedBox(height: 100), // Space for FAB
               ],

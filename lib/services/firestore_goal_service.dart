@@ -27,5 +27,22 @@ class FirestoreGoalService {
   Future<void> deleteGoal(String uid, String goalId) async {
     await _collection(uid).doc(goalId).delete();
   }
+
+  /// Delete many goals in one go. Batched writes reach the local cache
+  /// together, so the live list sees a single change instead of shrinking
+  /// item by item. Batches are committed side by side, not one after
+  /// another, because offline a commit only completes once back online.
+  Future<void> deleteGoals(String uid, List<String> ids) async {
+    const maxPerBatch = 450; // Firestore allows 500 operations per batch.
+    final commits = <Future<void>>[];
+    for (var i = 0; i < ids.length; i += maxPerBatch) {
+      final batch = _db.batch();
+      for (final id in ids.skip(i).take(maxPerBatch)) {
+        batch.delete(_collection(uid).doc(id));
+      }
+      commits.add(batch.commit());
+    }
+    await Future.wait(commits);
+  }
 }
 

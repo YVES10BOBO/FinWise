@@ -215,7 +215,9 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                           await Future.delayed(const Duration(seconds: 1));
                         },
                         child: ListView.builder(
-                          padding: const EdgeInsets.all(16),
+                          // Extra bottom room so the last entry can scroll
+                          // clear of the floating + button.
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
                           itemCount: transactions.length,
                           itemBuilder: (context, index) {
                             final transaction = transactions[index];

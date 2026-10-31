@@ -58,29 +58,31 @@
 <body>
     <div class="container">
         <h1>FinWise Privacy Policy</h1>
-        <p><strong>Last Updated: July 2026</strong></p>
+        <p><strong>Last Updated: 31 October 2026</strong></p>
 
-        <p>FinWise helps you track your money. This policy explains exactly what we collect, what stays on your phone, and what we never do.</p>
+        <p>FinWise helps you track your money. This policy explains exactly what we collect, where it is stored, and what we never do.</p>
 
         <div class="highlight">
-            <strong>The short version:</strong> Your SMS messages, your app-lock PIN and your fingerprint data never leave your phone. We never sell your information, never share your financial data, and show no advertising.
+            <strong>The short version:</strong> Your app-lock PIN and fingerprint data never leave your phone. Only Mobile Money and bank SMS are used &mdash; personal messages are ignored. Each detected transaction is saved in your own account with the message it came from, so you can check it. We never sell your information or share your financial data. FinWise shows clearly identified ads from Google Mobile Ads.
         </div>
 
         <h2>1. What Stays Only On Your Phone</h2>
-        <p>The following <strong>never</strong> leaves your device and is never uploaded to any server:</p>
+        <p>The following never leaves your device and is never uploaded:</p>
         <ul>
-            <li><strong>SMS message content.</strong> Mobile Money and bank messages are read and analysed entirely on your phone. We never upload, store or transmit message text.</li>
-            <li><strong>Your app lock PIN.</strong> Stored only as a salted, irreversible hash — never as readable text.</li>
-            <li><strong>Fingerprint / face data.</strong> Android verifies you in secure hardware and tells the app only "yes" or "no". FinWise never receives, sees or stores biometric data.</li>
+            <li>Your app lock PIN. Stored only as a salted, irreversible hash.</li>
+            <li>Fingerprint / face data. Android verifies you in secure hardware and tells the app only "yes" or "no". FinWise never receives, sees or stores biometric data.</li>
+            <li>Your personal SMS. Messages that are not Mobile Money or bank alerts are ignored — never stored or uploaded.</li>
         </ul>
 
         <h2>2. Mobile Money SMS Detection (Optional)</h2>
         <p>If you enable auto-detection, FinWise uses SMS permissions to record your transactions automatically.</p>
         <ul>
             <li><strong>Purpose:</strong> to read financial alerts from Mobile Money providers and banks so transactions are recorded without manual typing.</li>
-            <li><strong>Only financial messages are used.</strong> Personal messages are ignored.</li>
-            <li>Only the extracted <strong>amount, direction, date and counterparty name</strong> are saved as a transaction — never the raw message.</li>
-            <li>Processing happens on your device, offline.</li>
+            <li>Only financial messages are used. Personal messages are ignored.</li>
+            <li>Messages are read and analysed on your phone.</li>
+            <li>For each detected transaction, FinWise saves the amount, direction, date, counterparty name and the text of the message it came from, so you can check what was detected.</li>
+            <li>This is saved with your transactions in your account (see section 4), so it is also available on your other signed-in devices. It is never shared with advertisers or anyone else.</li>
+            <li>Deleting a transaction also deletes its saved message.</li>
             <li>You can turn this off at any time in Settings, and revoke the permission in your phone settings.</li>
         </ul>
         <p>This use complies with Google Play's permitted use for SMS-based money management.</p>
@@ -89,15 +91,17 @@
         <ul>
             <li><strong>Account:</strong> email address and name (for sign-in and personalisation)</li>
             <li><strong>Financial records:</strong> transactions you add or that are detected — amount, description, category, date and account type</li>
+            <li><strong>Detected messages:</strong> the text of the Mobile Money or bank SMS each detected transaction came from</li>
+            <li><strong>Device name:</strong> the name of the phone that recorded each transaction (for example "Galaxy A13"), so you can tell your devices apart. You can change it in Settings.</li>
             <li><strong>Goals:</strong> names, targets, dates and contribution history</li>
-            <li><strong>Preferences:</strong> currency, optional income target, app settings</li>
+            <li><strong>Preferences:</strong> currency, language, optional income target, app settings</li>
         </ul>
-        <p><strong>We do NOT collect photos.</strong> FinWise has no photo upload and does not request camera or gallery access — your avatar is simply the first letter of your name.</p>
+        <p>We do NOT collect photos. FinWise has no photo upload and does not request camera or gallery access — your avatar is simply the first letter of your name.</p>
 
         <h2>4. Where Your Data Is Stored</h2>
         <ul>
             <li><strong>On your device:</strong> a local copy of your transactions and settings, so the app works offline and starts quickly.</li>
-            <li><strong>In the cloud (Firebase, operated by Google):</strong> your account details, transactions and goals — so your data survives a lost phone and syncs across devices.</li>
+            <li><strong>In the cloud (Firebase, operated by Google):</strong> your account details, transactions (including the saved message text and device name) and goals — so your data survives a lost phone and syncs across devices.</li>
         </ul>
         <p>Cloud data is encrypted in transit and at rest. Security rules ensure only your signed-in account can read your records.</p>
 
@@ -105,28 +109,29 @@
         <ul>
             <li>FinWise shows a notification when a transaction is detected.</li>
             <li>While auto-detection is on, a persistent notification indicates that FinWise is monitoring for transactions. Android requires this for any app doing background work, and it keeps detection reliable.</li>
-            <li>Background activity is used only to detect transactions. We do not track your location or your usage of other apps.</li>
+            <li>Background activity is used only to detect transactions. We do not track your location or usage of other apps.</li>
         </ul>
 
         <h2>6. What We Never Do</h2>
         <ul>
             <li>We never sell your personal information.</li>
-            <li>We never share your financial data with advertisers or data brokers.</li>
-            <li>We never upload SMS content.</li>
+            <li>We do not send transaction amounts, descriptions, categories or SMS message text to Google Mobile Ads or advertisers for ad targeting.</li>
+            <li>We never sell or share your SMS messages, and we never store personal messages.</li>
             <li>We do not move money, access your bank or Mobile Money account, or ask for your PIN or banking credentials.</li>
-            <li>We show no advertising.</li>
+            <li>We may show clearly identified ads in the Home feed.</li>
         </ul>
 
         <h2>7. Third-Party Services</h2>
-        <p>We use Firebase (Google) for sign-in and database services. Google's privacy policy applies to their handling of that data: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
-        <p>No other third-party service receives your data.</p>
+        <p>We use Firebase (Google) for sign-in and database services. We also use Google Mobile Ads to request, display and measure ads and help prevent ad fraud. When the ads SDK makes an ad request, it may process device or advertising identifiers, IP address, technical diagnostics and ad interactions. Google handles this information under its privacy policy and applicable consent and device settings: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+        <p>FinWise does not include your transaction records or SMS message text in ad requests. You can review or change ad privacy choices in Settings when the AdMob privacy options are available for your account or location.</p>
 
         <h2>8. Your Rights &amp; Control</h2>
         <ul>
             <li><strong>Access:</strong> view all of your data inside the app</li>
             <li><strong>Export:</strong> download your transactions as CSV or PDF</li>
-            <li><strong>Delete:</strong> remove individual records, clear all data, or delete your account entirely from Settings → Delete account</li>
+            <li><strong>Delete:</strong> remove individual records, clear all data, or delete your account entirely</li>
             <li><strong>Withdraw consent:</strong> turn off SMS detection at any time</li>
+            <li><strong>Ad privacy:</strong> review or change ad consent in Settings when the option is required</li>
             <li><strong>Sign out:</strong> stops cloud sync on that device</li>
         </ul>
 
@@ -137,15 +142,16 @@
         <p>FinWise is not intended for anyone under 13. We do not knowingly collect information from children.</p>
 
         <h2>11. Changes To This Policy</h2>
-        <p>If this policy changes, the date above is updated. Significant changes affecting how your data is used will be announced in the app.</p>
+        <p>If this policy changes, the date below is updated. Significant changes affecting how your data is used will be announced in the app.</p>
 
         <h2>12. Contact</h2>
         <div class="contact">
             <p>For any privacy question, or to request deletion of your data:</p>
             <p><strong>Email:</strong> yvesrutembeza@gmail.com</p>
+            <p>You can also use Help &amp; Support in the app.</p>
         </div>
 
-        <p class="last-updated"><strong>Last Updated:</strong> July 2026</p>
+        <p class="last-updated"><strong>Last Updated:</strong> 31 October 2026</p>
     </div>
 </body>
 </html>

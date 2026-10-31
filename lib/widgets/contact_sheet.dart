@@ -82,7 +82,7 @@ class _ContactSheet extends StatelessWidget {
               },
             ),
             _ContactOption(
-              icon: FontAwesomeIcons.whatsapp,
+              icon: FontAwesomeIcons.whatsapp.data,
               color: whatsAppGreen,
               title: context.l10n.whatsappUs,
               subtitle: context.l10n.whatsappSub,
@@ -125,7 +125,7 @@ class _ContactOption extends StatelessWidget {
         ),
         // FaIcon renders both Material and FontAwesome glyphs correctly,
         // so the WhatsApp mark can sit alongside the Material ones.
-        child: FaIcon(icon, color: color, size: 20),
+        child: FaIcon(FaIconData(icon), color: color, size: 20),
       ),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),

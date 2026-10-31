@@ -1869,7 +1869,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get autoDetectSub =>
-      'Isoma SMS za MoMo na banki kuri iyi telefoni ikandika ibikorwa ubwayo. Ibikubiye mu butumwa ntibiva kuri telefoni yawe. Ubutumwa buhoraho bugaragara igihe ibi bifunguye, kugira ngo Android ikomeze kumenya n\'iyo uri muri indi porogaramu.';
+      'Isoma SMS za MoMo na banki kuri iyi telefoni ikandika ibikorwa ubwayo, ikabika buri butumwa hamwe n\'igikorwa cyabwo kugira ngo ubashe kubugenzura. Ubutumwa bwite burirengagizwa. Ubutumwa buhoraho bugaragara igihe ibi bifunguye, kugira ngo Android ikomeze kumenya n\'iyo uri muri indi porogaramu.';
 
   @override
   String get selectCategory => 'Hitamo icyiciro';
@@ -2537,7 +2537,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get featPrivateBody =>
-      'Byose biguma kuri telefoni yawe. Nta kintu cyoherezwa cyangwa gisangizwa.';
+      'Amakuru y\'imari yawe ni ayawe wenyine kuri konti yawe. Ntitwigera tuyagurisha cyangwa ngo tuyasangize abandi.';
 
   @override
   String get featAutomatic => 'Byikora';
@@ -2572,7 +2572,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get faqS1A1 =>
-      'Iyo ubifunguye, FinWise isoma SMS za Mobile Money zinjira (MTN, Airtel, ubutumwa bwa banki) kuri telefoni yawe ikandika igikorwa ubwayo — amafaranga, niba ari ayinjiye cyangwa ayasohotse, n\'uwo mwakoranye. Ikora nta interineti: nta kintu cyoherezwa ahandi uretse kuri telefoni yawe n\'iyo winjiye, kuri konti yawe ya FinWise.';
+      'Iyo ubifunguye, FinWise isoma SMS za Mobile Money zinjira (MTN, Airtel, ubutumwa bwa banki) kuri telefoni yawe ikandika igikorwa ubwayo — amafaranga, niba ari ayinjiye cyangwa ayasohotse, n\'uwo mwakoranye. Ikora nta interineti. Igikorwa, hamwe n\'inyandiko y\'ubutumwa kugira ngo ubashe kubugenzura, kibikwa kuri telefoni yawe kandi, iyo winjiye, kuri konti yawe ya FinWise — nta handi.';
 
   @override
   String get faqS1Q2 => 'FinWise isoma ubutumwa bwanjye bwite?';
@@ -2740,7 +2740,7 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get legalTermsS3C =>
-      '• Iki gice kitari ngombwa gisoma ubutumwa bwa Mobile Money kuri telefoni yawe kugira ngo cyandike ibikorwa ubwacyo.\n• Ubutumwa busesengurirwa kuri telefoni yawe gusa. Ibikubiye mu butumwa ntibyoherezwa cyangwa ngo bisangizwe.\n• Ubutumwa bw\'imari bwonyine ni bwo bukoreshwa; SMS bwite zirirengagizwa.\n• Ushobora kubizimya igihe icyo ari cyo cyose mu Igenamiterere.';
+      '• Iki gice kitari ngombwa gisoma ubutumwa bwa Mobile Money n\'ubwa banki kuri telefoni yawe kugira ngo cyandike ibikorwa ubwacyo.\n• Ubutumwa bw\'imari bwonyine ni bwo bukoreshwa; SMS bwite zirirengagizwa.\n• Inyandiko ya buri butumwa bwakoreshejwe ibikwa hamwe n\'igikorwa cyabwo kuri konti yawe kugira ngo ubashe kubugenzura. Ntigurishwa kandi ntisangizwa.\n• Ushobora kubizimya igihe icyo ari cyo cyose mu Igenamiterere.';
 
   @override
   String get legalTermsS4T => '4. Ukuri n\'ibyemezo by\'imari';
@@ -2782,14 +2782,14 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get legalPrivacyIntro =>
-      'FinWise igufasha gukurikirana amafaranga yawe. Iyi politiki isobanura neza ibyo dukusanya, ibiguma kuri telefoni yawe, n\'ibyo tutigera dukora.';
+      'FinWise igufasha gukurikirana amafaranga yawe. Iyi politiki isobanura neza ibyo dukusanya, aho bibikwa, n\'ibyo tutigera dukora.';
 
   @override
   String get legalPrivacyS1T => '1. Ibiguma kuri telefoni yawe gusa';
 
   @override
   String get legalPrivacyS1C =>
-      'Ibikurikira NTIBIGERA biva kuri telefoni yawe kandi ntibyoherezwa:\n\n• Ibikubiye muri SMS. Ubutumwa bwa Mobile Money n\'ubwa banki busomwa kandi bugasesengurirwa kuri telefoni yawe gusa. Ntitwohereza, ntitubika kandi ntitwohereza ahandi inyandiko z\'ubutumwa.\n• PIN ifunga porogaramu. Ibikwa gusa mu buryo bwahinduwe budashobora gusubizwa inyuma.\n• Amakuru y\'igikumwe / isura. Android ikwemeza ikoresheje ibikoresho byizewe maze ikabwira porogaramu \"yego\" cyangwa \"oya\" gusa. FinWise ntigera yakira, ibona cyangwa ibika amakuru y\'umubiri.';
+      'Ibikurikira NTIBIGERA biva kuri telefoni yawe kandi ntibyoherezwa:\n\n• PIN ifunga porogaramu. Ibikwa gusa mu buryo bwahinduwe budashobora gusubizwa inyuma.\n• Amakuru y\'igikumwe / isura. Android ikwemeza ikoresheje ibikoresho byizewe maze ikabwira porogaramu \"yego\" cyangwa \"oya\" gusa. FinWise ntigera yakira, ibona cyangwa ibika amakuru y\'umubiri.\n• SMS zawe bwite. Ubutumwa butari ubwa Mobile Money cyangwa ubwa banki burirengagizwa — ntibubikwa kandi ntibwoherezwa.';
 
   @override
   String get legalPrivacyS2T =>
@@ -2797,21 +2797,21 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get legalPrivacyS2C =>
-      'Iyo ufunguye kumenya ubwabyo, FinWise ikoresha uruhushya rwa SMS kugira ngo yandike ibikorwa byawe ubwayo.\n\n• Intego: gusoma ubutumwa bw\'imari buturuka kuri Mobile Money no ku mabanki kugira ngo ibikorwa byandikwe utabyanditse n\'intoki.\n• Ubutumwa bw\'imari bwonyine ni bwo bukoreshwa. Ubutumwa bwite burirengagizwa.\n• Amafaranga, icyerekezo, itariki n\'izina ry\'uwo mwakoranye ni byo byonyine bibikwa nk\'igikorwa — ntibibika ubutumwa bwose uko bwakabaye.\n• Isesengura rikorerwa kuri telefoni yawe, nta interineti.\n• Ushobora kubizimya igihe icyo ari cyo cyose mu Igenamiterere, kandi ukambura uruhushya mu igenamiterere rya telefoni.\n\nIri koreshwa ryubahiriza ibyo Google Play yemera ku gucunga amafaranga hakoreshejwe SMS.';
+      'Iyo ufunguye kumenya ubwabyo, FinWise ikoresha uruhushya rwa SMS kugira ngo yandike ibikorwa byawe ubwayo.\n\n• Intego: gusoma ubutumwa bw\'imari buturuka kuri Mobile Money no ku mabanki kugira ngo ibikorwa byandikwe utabyanditse n\'intoki.\n• Ubutumwa bw\'imari bwonyine ni bwo bukoreshwa. Ubutumwa bwite burirengagizwa.\n• Ubutumwa busomwa kandi bugasesengurirwa kuri telefoni yawe.\n• Kuri buri gikorwa kimenyekanye, FinWise ibika amafaranga, icyerekezo, itariki, izina ry\'uwo mwakoranye n\'inyandiko y\'ubutumwa cyavuyemo, kugira ngo ubashe kugenzura ibyamenyekanye.\n• Ibi bibikwa hamwe n\'ibikorwa byawe kuri konti yawe (reba igice cya 4), bityo biboneka no ku bindi bikoresho winjiyemo. Ntibisangizwa abamamaza cyangwa undi uwo ari we wese.\n• Gusiba igikorwa bisiba n\'ubutumwa bwacyo bwabitswe.\n• Ushobora kubizimya igihe icyo ari cyo cyose mu Igenamiterere, kandi ukambura uruhushya mu igenamiterere rya telefoni.\n\nIri koreshwa ryubahiriza ibyo Google Play yemera ku gucunga amafaranga hakoreshejwe SMS.';
 
   @override
   String get legalPrivacyS3T => '3. Amakuru dukusanya';
 
   @override
   String get legalPrivacyS3C =>
-      '• Konti: imeyili n\'izina (mu kwinjira no gutuma porogaramu ikubera)\n• Amakuru y\'imari: ibikorwa wongeraho cyangwa bimenyekanye — amafaranga, ibisobanuro, icyiciro, itariki n\'ubwoko bwa konti\n• Intego: amazina, amafaranga y\'intego, amatariki n\'amateka y\'ibyo wabitse\n• Ibyo wahisemo: ifaranga, intego y\'amafaranga winjiza (bitari ngombwa), igenamiterere rya porogaramu\n\nNtidukusanya amafoto. FinWise nta foto yohereza kandi ntisaba kamera cyangwa ububiko bw\'amafoto — ishusho yawe ni inyuguti ya mbere y\'izina ryawe gusa.';
+      '• Konti: imeyili n\'izina (mu kwinjira no gutuma porogaramu ikubera)\n• Amakuru y\'imari: ibikorwa wongeraho cyangwa bimenyekanye — amafaranga, ibisobanuro, icyiciro, itariki n\'ubwoko bwa konti\n• Ubutumwa bwamenyekanye: inyandiko ya SMS ya Mobile Money cyangwa ya banki buri gikorwa cyamenyekanye cyavuyemo\n• Izina rya telefoni: izina rya telefoni yanditse buri gikorwa (urugero \"Galaxy A13\"), kugira ngo umenye itandukaniro ry\'ibikoresho byawe. Ushobora kurihindura mu Igenamiterere.\n• Intego: amazina, amafaranga y\'intego, amatariki n\'amateka y\'ibyo wabitse\n• Ibyo wahisemo: ifaranga, ururimi, intego y\'amafaranga winjiza (bitari ngombwa), igenamiterere rya porogaramu\n\nNtidukusanya amafoto. FinWise nta foto yohereza kandi ntisaba kamera cyangwa ububiko bw\'amafoto — ishusho yawe ni inyuguti ya mbere y\'izina ryawe gusa.';
 
   @override
   String get legalPrivacyS4T => '4. Aho amakuru yawe abikwa';
 
   @override
   String get legalPrivacyS4C =>
-      '• Kuri telefoni yawe: kopi y\'ibikorwa byawe n\'igenamiterere, kugira ngo porogaramu ikore nta interineti kandi ifunguke vuba.\n• Mu bubiko bwo kuri interineti (Firebase, icungwa na Google): amakuru ya konti yawe, ibikorwa n\'intego — kugira ngo amakuru yawe atabura iyo telefoni yatakaye kandi ahuzwe ku bikoresho byawe.\n\nAmakuru yo kuri interineti arinzwe (encrypted) iyo yoherezwa n\'iyo abitswe. Amabwiriza y\'umutekano atuma konti yawe yinjiye yonyine ari yo ishobora gusoma ibyo wanditse.';
+      '• Kuri telefoni yawe: kopi y\'ibikorwa byawe n\'igenamiterere, kugira ngo porogaramu ikore nta interineti kandi ifunguke vuba.\n• Mu bubiko bwo kuri interineti (Firebase, icungwa na Google): amakuru ya konti yawe, ibikorwa (harimo inyandiko y\'ubutumwa yabitswe n\'izina rya telefoni) n\'intego — kugira ngo amakuru yawe atabura iyo telefoni yatakaye kandi ahuzwe ku bikoresho byawe.\n\nAmakuru yo kuri interineti arinzwe (encrypted) iyo yoherezwa n\'iyo abitswe. Amabwiriza y\'umutekano atuma konti yawe yinjiye yonyine ari yo ishobora gusoma ibyo wanditse.';
 
   @override
   String get legalPrivacyS5T => '5. Imenyesha n\'ibikorwa bikorerwa inyuma';
@@ -2825,14 +2825,14 @@ class AppLocalizationsRw extends AppLocalizations {
 
   @override
   String get legalPrivacyS6C =>
-      '• Ntitwigera tugurisha amakuru yawe bwite.\n• Ntiduha Google Mobile Ads cyangwa abandi bamamaza amafaranga, ibisobanuro cyangwa ibyiciro by\'ibikorwa byawe, cyangwa amagambo ari muri SMS, kugira ngo bashingireho amatangazo.\n• Ntitwigera twohereza ubutumwa bwa SMS uko bwakabaye.\n• Ntitwimura amafaranga, ntitwinjira kuri konti yawe ya banki cyangwa ya Mobile Money, kandi ntitugusaba PIN cyangwa amakuru yo kwinjira muri banki.\n• Dushobora kwerekana amatangazo agaragajwe neza ku rubuga rw\'ibanze.';
+      '• Ntitwigera tugurisha amakuru yawe bwite.\n• Ntiduha Google Mobile Ads cyangwa abandi bamamaza amafaranga, ibisobanuro cyangwa ibyiciro by\'ibikorwa byawe, cyangwa amagambo ari muri SMS, kugira ngo bashingireho amatangazo.\n• Ntitwigera tugurisha cyangwa dusangiza abandi SMS zawe, kandi ntitwigera tubika ubutumwa bwite.\n• Ntitwimura amafaranga, ntitwinjira kuri konti yawe ya banki cyangwa ya Mobile Money, kandi ntitugusaba PIN cyangwa amakuru yo kwinjira muri banki.\n• Dushobora kwerekana amatangazo agaragajwe neza ku rubuga rw\'ibanze.';
 
   @override
   String get legalPrivacyS7T => '7. Serivisi z\'abandi';
 
   @override
   String get legalPrivacyS7C =>
-      'Dukoresha Firebase (Google) mu kwinjira, mu bubiko bw\'amakuru no mu kubika amadosiye. Dukoresha na Google Mobile Ads mu gusaba, kwerekana no gupima amatangazo no kurwanya uburiganya. Iyo porogaramu isabye itangazo, iyi serivisi ishobora gukoresha ibimenyetso by\'igikoresho cyangwa iyamamaza, aderesi ya IP, amakuru y\'ikoranabuhanga ku mikorere ya porogaramu n\'uko ukoresha amatangazo. Google ikoresha aya makuru ikurikije politiki yayo n\'amahitamo ajyanye n\'uburenganzira bwo gukoresha amakuru: https://policies.google.com/privacy\n\nFinWise ntishyira mu busabe bw\'itangazo amakuru y\'ibikorwa byawe cyangwa amagambo ari muri SMS. Ushobora kureba cyangwa guhindura amahitamo y\'ibanga ry\'amatangazo mu Igenamiterere iyo ayo mahitamo aboneka kuri konti cyangwa aho uri.';
+      'Dukoresha Firebase (Google) mu kwinjira no mu bubiko bw\'amakuru. Dukoresha na Google Mobile Ads mu gusaba, kwerekana no gupima amatangazo no kurwanya uburiganya. Iyo porogaramu isabye itangazo, iyi serivisi ishobora gukoresha ibimenyetso by\'igikoresho cyangwa iyamamaza, aderesi ya IP, amakuru y\'ikoranabuhanga ku mikorere ya porogaramu n\'uko ukoresha amatangazo. Google ikoresha aya makuru ikurikije politiki yayo n\'amahitamo ajyanye n\'uburenganzira bwo gukoresha amakuru: https://policies.google.com/privacy\n\nFinWise ntishyira mu busabe bw\'itangazo amakuru y\'ibikorwa byawe cyangwa amagambo ari muri SMS. Ushobora kureba cyangwa guhindura amahitamo y\'ibanga ry\'amatangazo mu Igenamiterere iyo ayo mahitamo aboneka kuri konti cyangwa aho uri.';
 
   @override
   String get legalPrivacyS8T => '8. Uburenganzira bwawe n\'ubugenzuzi';
@@ -2875,7 +2875,7 @@ class AppLocalizationsRw extends AppLocalizations {
   }
 
   @override
-  String get legalUpdatedDate => 'Ukwakira 2026';
+  String get legalUpdatedDate => '31 Ukwakira 2026';
 
   @override
   String get adLabel => 'Kwamamaza';

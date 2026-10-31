@@ -106,7 +106,12 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 const SizedBox(height: 24),
                 // Currency
                 DropdownButtonFormField<AppCurrency>(
-                  value: _selectedCurrency,
+                  // The field only reads its value once; rebuild it when the
+                  // selection changes so it always shows the current choice.
+                  key: ValueKey(_selectedCurrency),
+                  initialValue: _selectedCurrency,
+                  // Long currency names get "…" instead of overflowing.
+                  isExpanded: true,
                   decoration: InputDecoration(
                     labelText: context.l10n.currency,
                     border: OutlineInputBorder(
@@ -118,7 +123,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   items: AppCurrency.values
                       .map((c) => DropdownMenuItem(
                             value: c,
-                            child: Text('${c.symbol}  ${currencyName(context, c)} (${c.code})'),
+                            child: Text(
+                              '${c.symbol}  ${currencyName(context, c)} (${c.code})',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ))
                       .toList(),
                   onChanged: (value) {

@@ -119,7 +119,7 @@ class WelcomeScreen extends StatelessWidget {
 }
 
 class _FeatureItem extends StatelessWidget {
-  final IconData icon;
+  final FaIconData icon;
   final String text;
 
   const _FeatureItem({required this.icon, required this.text});

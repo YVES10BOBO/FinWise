@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+  import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
@@ -369,12 +369,14 @@ class _FinancialQuestionnaireScreenState
                 children: [
                   const Icon(Icons.lightbulb_outline, color: Colors.white, size: 20),
                   const SizedBox(width: 8),
-                  Text(
-                    context.l10n.whyWeNeed,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white.withValues(alpha: 0.95),
+                  Expanded(
+                    child: Text(
+                      context.l10n.whyWeNeed,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white.withValues(alpha: 0.95),
+                      ),
                     ),
                   ),
                 ],
@@ -422,7 +424,13 @@ class _FinancialQuestionnaireScreenState
             borderRadius: BorderRadius.circular(12),
           ),
           child: DropdownButtonFormField<AppCurrency>(
-            value: _selectedCurrency,
+            // The field only reads its value once, so rebuild it when the
+            // saved currency arrives — otherwise it stayed on "Select".
+            key: ValueKey(_selectedCurrency),
+            initialValue: _selectedCurrency,
+            // Fill the field and cut long names with "…" instead of running
+            // past the edge ("Right overflowed by … pixels").
+            isExpanded: true,
             hint: Text(context.l10n.selectCurrency),
             decoration: InputDecoration(
               labelText: context.l10n.currency,
@@ -436,7 +444,11 @@ class _FinancialQuestionnaireScreenState
             items: AppCurrency.values
                 .map((c) => DropdownMenuItem(
                       value: c,
-                      child: Text('${c.symbol}  ${currencyName(context, c)} (${c.code})'),
+                      child: Text(
+                        '${c.symbol}  ${currencyName(context, c)} (${c.code})',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ))
                 .toList(),
             onChanged: (value) {
@@ -512,12 +524,14 @@ class _FinancialQuestionnaireScreenState
                 children: [
                   const Icon(Icons.lightbulb_outline, color: Colors.white, size: 20),
                   const SizedBox(width: 8),
-                  Text(
-                    context.l10n.howThisHelps,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white.withValues(alpha: 0.95),
+                  Expanded(
+                    child: Text(
+                      context.l10n.howThisHelps,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white.withValues(alpha: 0.95),
+                      ),
                     ),
                   ),
                 ],
@@ -693,12 +707,14 @@ class _FinancialQuestionnaireScreenState
                 children: [
                   const Icon(Icons.lightbulb_outline, color: Colors.white, size: 20),
                   const SizedBox(width: 8),
-                  Text(
-                    context.l10n.whyCategoriesMatter,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white.withValues(alpha: 0.95),
+                  Expanded(
+                    child: Text(
+                      context.l10n.whyCategoriesMatter,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white.withValues(alpha: 0.95),
+                      ),
                     ),
                   ),
                 ],

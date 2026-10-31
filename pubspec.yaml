@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.3.6+50
+version: 1.4.0+51
 
 environment:
   sdk: ^3.6.2
@@ -46,7 +46,7 @@ dependencies:
   table_calendar: ^3.0.9
   path_provider: ^2.1.1
   share_plus: ^7.2.1
-  font_awesome_flutter: ^10.7.0
+  font_awesome_flutter: ^11.0.0
   # image_picker and firebase_storage removed with the profile-picture
   # feature: Storage requires the paid Blaze plan, and photo collection was
   # flagged in Play review. Users get an initial-letter avatar instead.

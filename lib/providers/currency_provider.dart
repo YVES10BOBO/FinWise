@@ -10,7 +10,9 @@ import '../services/firestore_user_profile_service.dart';
 class CurrencyProvider with ChangeNotifier {
   AppCurrency _currency = AppCurrency.rwf;
   bool _isLoading = true;
-  final FirestoreUserProfileService _profileService =
+  // Created on first use, so a saved currency loads without touching
+  // Firestore (and screens using this provider can be widget-tested).
+  late final FirestoreUserProfileService _profileService =
       FirestoreUserProfileService();
 
   AppCurrency get currency => _currency;

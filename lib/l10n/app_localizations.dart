@@ -3245,7 +3245,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoDetectSub.
   ///
   /// In en, this message translates to:
-  /// **'Reads MoMo and bank SMS on this device and records transactions automatically. Message content never leaves your phone. A permanent notification is shown while this is on, so Android keeps detecting even when you\'re in another app.'**
+  /// **'Reads MoMo and bank SMS on this device and records transactions automatically, keeping each message with its transaction so you can check it. Personal messages are ignored. A permanent notification is shown while this is on, so Android keeps detecting even when you\'re in another app.'**
   String get autoDetectSub;
 
   /// No description provided for @selectCategory.
@@ -4356,7 +4356,7 @@ abstract class AppLocalizations {
   /// No description provided for @featPrivateBody.
   ///
   /// In en, this message translates to:
-  /// **'Everything stays on your phone. Nothing is uploaded or shared.'**
+  /// **'Your financial data is private to your account. We never sell or share it.'**
   String get featPrivateBody;
 
   /// No description provided for @featAutomatic.
@@ -4416,7 +4416,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqS1A1.
   ///
   /// In en, this message translates to:
-  /// **'When you turn it on, FinWise reads incoming Mobile Money SMS (MTN, Airtel, bank alerts) on your phone and records the transaction automatically — amount, whether it was money in or out, and who it was with. It works fully offline: nothing is sent anywhere except your own device and, if you\'re signed in, your own FinWise account.'**
+  /// **'When you turn it on, FinWise reads incoming Mobile Money SMS (MTN, Airtel, bank alerts) on your phone and records the transaction automatically — amount, whether it was money in or out, and who it was with. It works offline. The transaction, together with the text of the message so you can check it, is saved on your device and, if you\'re signed in, in your own FinWise account — nowhere else.'**
   String get faqS1A1;
 
   /// No description provided for @faqS1Q2.
@@ -4698,7 +4698,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalTermsS3C.
   ///
   /// In en, this message translates to:
-  /// **'• This optional feature reads Mobile Money messages on your device to record transactions automatically.\n• Messages are processed entirely on your phone. Message content is never uploaded or shared.\n• Only financial messages are used; personal SMS are ignored.\n• You can turn this off at any time in Settings.'**
+  /// **'• This optional feature reads Mobile Money and bank messages on your device to record transactions automatically.\n• Only financial messages are used; personal SMS are ignored.\n• The text of each message used is saved with its transaction in your account so you can check it. It is never sold or shared.\n• You can turn this off at any time in Settings.'**
   String get legalTermsS3C;
 
   /// No description provided for @legalTermsS4T.
@@ -4770,7 +4770,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyIntro.
   ///
   /// In en, this message translates to:
-  /// **'FinWise helps you track your money. This policy explains exactly what we collect, what stays on your phone, and what we never do.'**
+  /// **'FinWise helps you track your money. This policy explains exactly what we collect, where it is stored, and what we never do.'**
   String get legalPrivacyIntro;
 
   /// No description provided for @legalPrivacyS1T.
@@ -4782,7 +4782,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyS1C.
   ///
   /// In en, this message translates to:
-  /// **'The following NEVER leaves your device and is never uploaded:\n\n• SMS message content. Mobile Money and bank messages are read and analysed entirely on your phone. We never upload, store or transmit message text.\n• Your app lock PIN. Stored only as a salted, irreversible hash.\n• Fingerprint / face data. Android verifies you in secure hardware and tells the app only \"yes\" or \"no\". FinWise never receives, sees or stores biometric data.'**
+  /// **'The following never leaves your device and is never uploaded:\n\n• Your app lock PIN. Stored only as a salted, irreversible hash.\n• Fingerprint / face data. Android verifies you in secure hardware and tells the app only \"yes\" or \"no\". FinWise never receives, sees or stores biometric data.\n• Your personal SMS. Messages that are not Mobile Money or bank alerts are ignored — never stored or uploaded.'**
   String get legalPrivacyS1C;
 
   /// No description provided for @legalPrivacyS2T.
@@ -4794,7 +4794,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyS2C.
   ///
   /// In en, this message translates to:
-  /// **'If you enable auto-detection, FinWise uses SMS permissions to record your transactions automatically.\n\n• Purpose: to read financial alerts from Mobile Money providers and banks so transactions are recorded without manual typing.\n• Only financial messages are used. Personal messages are ignored.\n• Only the extracted amount, direction, date and counterparty name are saved as a transaction — never the raw message.\n• Processing happens on your device, offline.\n• You can turn this off at any time in Settings, and revoke the permission in your phone settings.\n\nThis use complies with Google Play\'s permitted use for SMS-based money management.'**
+  /// **'If you enable auto-detection, FinWise uses SMS permissions to record your transactions automatically.\n\n• Purpose: to read financial alerts from Mobile Money providers and banks so transactions are recorded without manual typing.\n• Only financial messages are used. Personal messages are ignored.\n• Messages are read and analysed on your phone.\n• For each detected transaction, FinWise saves the amount, direction, date, counterparty name and the text of the message it came from, so you can check what was detected.\n• This is saved with your transactions in your account (see section 4), so it is also available on your other signed-in devices. It is never shared with advertisers or anyone else.\n• Deleting a transaction also deletes its saved message.\n• You can turn this off at any time in Settings, and revoke the permission in your phone settings.\n\nThis use complies with Google Play\'s permitted use for SMS-based money management.'**
   String get legalPrivacyS2C;
 
   /// No description provided for @legalPrivacyS3T.
@@ -4806,7 +4806,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyS3C.
   ///
   /// In en, this message translates to:
-  /// **'• Account: email address and name (for sign-in and personalisation)\n• Financial records: transactions you add or that are detected — amount, description, category, date and account type\n• Goals: names, targets, dates and contribution history\n• Preferences: currency, optional income target, app settings\n\nWe do NOT collect photos. FinWise has no photo upload and does not request camera or gallery access — your avatar is simply the first letter of your name.'**
+  /// **'• Account: email address and name (for sign-in and personalisation)\n• Financial records: transactions you add or that are detected — amount, description, category, date and account type\n• Detected messages: the text of the Mobile Money or bank SMS each detected transaction came from\n• Device name: the name of the phone that recorded each transaction (for example \"Galaxy A13\"), so you can tell your devices apart. You can change it in Settings.\n• Goals: names, targets, dates and contribution history\n• Preferences: currency, language, optional income target, app settings\n\nWe do NOT collect photos. FinWise has no photo upload and does not request camera or gallery access — your avatar is simply the first letter of your name.'**
   String get legalPrivacyS3C;
 
   /// No description provided for @legalPrivacyS4T.
@@ -4818,7 +4818,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyS4C.
   ///
   /// In en, this message translates to:
-  /// **'• On your device: a local copy of your transactions and settings, so the app works offline and starts quickly.\n• In the cloud (Firebase, operated by Google): your account details, transactions and goals — so your data survives a lost phone and syncs across devices.\n\nCloud data is encrypted in transit and at rest. Security rules ensure only your signed-in account can read your records.'**
+  /// **'• On your device: a local copy of your transactions and settings, so the app works offline and starts quickly.\n• In the cloud (Firebase, operated by Google): your account details, transactions (including the saved message text and device name) and goals — so your data survives a lost phone and syncs across devices.\n\nCloud data is encrypted in transit and at rest. Security rules ensure only your signed-in account can read your records.'**
   String get legalPrivacyS4C;
 
   /// No description provided for @legalPrivacyS5T.
@@ -4842,7 +4842,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyS6C.
   ///
   /// In en, this message translates to:
-  /// **'• We never sell your personal information.\n• We do not send transaction amounts, descriptions, categories or SMS message text to Google Mobile Ads or advertisers for ad targeting.\n• We never upload SMS message content.\n• We do not move money, access your bank or Mobile Money account, or ask for your PIN or banking credentials.\n• We may show clearly identified ads in the Home feed.'**
+  /// **'• We never sell your personal information.\n• We do not send transaction amounts, descriptions, categories or SMS message text to Google Mobile Ads or advertisers for ad targeting.\n• We never sell or share your SMS messages, and we never store personal messages.\n• We do not move money, access your bank or Mobile Money account, or ask for your PIN or banking credentials.\n• We may show clearly identified ads in the Home feed.'**
   String get legalPrivacyS6C;
 
   /// No description provided for @legalPrivacyS7T.
@@ -4854,7 +4854,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalPrivacyS7C.
   ///
   /// In en, this message translates to:
-  /// **'We use Firebase (Google) for sign-in, database and file storage. We also use Google Mobile Ads to request, display and measure ads and help prevent ad fraud. When the ads SDK makes an ad request, it may process device or advertising identifiers, IP address, technical diagnostics and ad interactions. Google handles this information under its privacy policy and applicable consent and device settings: https://policies.google.com/privacy\n\nFinWise does not include your transaction records or SMS message text in ad requests. You can review or change ad privacy choices in Settings when the AdMob privacy options are available for your account or location.'**
+  /// **'We use Firebase (Google) for sign-in and database services. We also use Google Mobile Ads to request, display and measure ads and help prevent ad fraud. When the ads SDK makes an ad request, it may process device or advertising identifiers, IP address, technical diagnostics and ad interactions. Google handles this information under its privacy policy and applicable consent and device settings: https://policies.google.com/privacy\n\nFinWise does not include your transaction records or SMS message text in ad requests. You can review or change ad privacy choices in Settings when the AdMob privacy options are available for your account or location.'**
   String get legalPrivacyS7C;
 
   /// No description provided for @legalPrivacyS8T.
@@ -4926,7 +4926,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalUpdatedDate.
   ///
   /// In en, this message translates to:
-  /// **'October 2026'**
+  /// **'31 October 2026'**
   String get legalUpdatedDate;
 
   /// No description provided for @adLabel.

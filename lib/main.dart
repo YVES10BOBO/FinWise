@@ -33,6 +33,7 @@ import 'services/device_identity_service.dart';
 import 'services/sms_listener_service.dart';
 import 'services/foreground_service_handler.dart';
 import 'services/ad_consent_service.dart';
+import 'widgets/bottom_banner_ad.dart';
 import 'navigation_key.dart';
 
 void main() async {
@@ -423,14 +424,31 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   /// Bottom nav tap → animate the page. Swiping the page itself updates
   /// [_currentIndex] straight from PageView's onPageChanged, so both ways of
   /// navigating stay in sync.
-  void _goToTab(int index) {
-    setState(() => _currentIndex = index);
-    _pageController.animateToPage(
+  void _goToTab(int index) async {
+    setState(() {
+      _currentIndex = index;
+      _tabAnimating = true;
+    });
+    await _pageController.animateToPage(
       index,
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOut,
     );
+    _tabAnimating = false;
+    // A swipe can interrupt the animation; settle on the page actually shown.
+    final page = _pageController.hasClients ? _pageController.page?.round() : null;
+    if (mounted && page != null && page != _currentIndex) {
+      setState(() => _currentIndex = page);
+    }
   }
+
+  /// True while a nav-bar tap is animating the page. The pages passed on the
+  /// way (Home → Budget → Goals → History) would otherwise each briefly
+  /// become [_currentIndex], flickering the nav bar and the ad strip.
+  bool _tabAnimating = false;
+
+  /// Tabs that show the banner: Home and History, the ones used most.
+  static const _tabsWithAd = {0, 3};
 
   void _startCacheRefreshTimer() {
     _cacheRefreshTimer?.cancel();
@@ -483,7 +501,10 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
       // scroll position and state survive swiping away and back.
       body: PageView(
         controller: _pageController,
-        onPageChanged: (index) => setState(() => _currentIndex = index),
+        onPageChanged: (index) {
+          if (_tabAnimating) return;
+          setState(() => _currentIndex = index);
+        },
         children: const [
           _KeepAlivePage(child: HomeScreen()),
           _KeepAlivePage(child: CategoriesScreen()),
@@ -492,46 +513,15 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
           _KeepAlivePage(child: SettingsScreen()),
         ],
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, -5),
-            ),
-          ],
-        ),
-        child: BottomNavigationBar(
-          currentIndex: _currentIndex,
-          onTap: _goToTab,
-          type: BottomNavigationBarType.fixed,
-          selectedItemColor: AppTheme.primaryColor,
-          unselectedItemColor: AppTheme.textLight,
-          items: [
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.home),
-              label: l.navHome,
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.category),
-              label: l.navBudget,
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.track_changes),
-              label: l.navGoals,
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.history),
-              label: l.navHistory,
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.settings),
-              label: l.navSettings,
-            ),
-          ],
-        ),
+      // The ad strip sits in the bottom slot above the nav bar, so the page
+      // ends above it and the floating buttons rise over it — it never
+      // covers app content, and takes no space when there is no ad.
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          BottomBannerAd(visible: _tabsWithAd.contains(_currentIndex)),
+          _buildNavBar(l),
+        ],
       ),
       // Right side, stacked: the help shortcut sits just above the "Add
       // transaction" button rather than off on its own on the left.
@@ -558,6 +548,50 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
         ],
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+    );
+  }
+
+  Widget _buildNavBar(AppLocalizations l) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, -5),
+          ),
+        ],
+      ),
+      child: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: _goToTab,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: AppTheme.primaryColor,
+        unselectedItemColor: AppTheme.textLight,
+        items: [
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.home),
+            label: l.navHome,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.category),
+            label: l.navBudget,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.track_changes),
+            label: l.navGoals,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.history),
+            label: l.navHistory,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.settings),
+            label: l.navSettings,
+          ),
+        ],
+      ),
     );
   }
 }

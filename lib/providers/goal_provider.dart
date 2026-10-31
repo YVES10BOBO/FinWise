@@ -21,6 +21,20 @@ class GoalProvider with ChangeNotifier {
   bool _isLoading = false;
   StreamSubscription<List<Goal>>? _firestoreSubscription;
   bool _hasMergedLocalIntoFirestore = false;
+
+  /// Ids deleted on this device that a cloud snapshot may still contain. A
+  /// snapshot can arrive before a delete reaches the cache; without this the
+  /// item flashed back onto the screen, and "Clear all" looked like it
+  /// needed a second tap.
+  final Set<String> _deletedIds = {};
+
+  List<Goal> _withoutPendingDeletes(List<Goal> remote) {
+    if (_deletedIds.isEmpty) return remote;
+    final remoteIds = remote.map((x) => x.id).toSet();
+    // Gone from the snapshot means the delete has landed; stop tracking it.
+    _deletedIds.retainWhere(remoteIds.contains);
+    return remote.where((x) => !_deletedIds.contains(x.id)).toList();
+  }
   final FirestoreGoalService _firestore = FirestoreGoalService();
 
   List<Goal> get goals => _goals;
@@ -369,7 +383,8 @@ class GoalProvider with ChangeNotifier {
           try {
             final remoteIds = remoteGoals.map((g) => g.id).toSet();
             for (final g in local) {
-              if (!remoteIds.contains(g.id)) {
+              // Never re-upload a goal the user deleted meanwhile.
+              if (!remoteIds.contains(g.id) && !_deletedIds.contains(g.id)) {
                 await _firestore.upsertGoal(user.uid, g);
               }
             }
@@ -378,7 +393,7 @@ class GoalProvider with ChangeNotifier {
           }
         }
 
-        _goals = remoteGoals;
+        _goals = _withoutPendingDeletes(remoteGoals);
         _goals.sort((a, b) => b.createdAt.compareTo(a.createdAt));
         _isLoading = false;
         notifyListeners();
@@ -434,21 +449,23 @@ class GoalProvider with ChangeNotifier {
   Future<void> clearAllGoals() async {
     final ids = _goals.map((g) => g.id).toList(growable: false);
 
-    _goals = [];
-    await _saveGoals();
-    notifyListeners();
-
+    // Send the cloud delete FIRST, before any await — a sync snapshot that
+    // arrived in the gap used to put the goals back on screen.
+    _deletedIds.addAll(ids);
     final user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
-      for (final id in ids) {
-        _firestore.deleteGoal(user.uid, id).catchError((e) {
-          if (kDebugMode) debugPrint('Firestore goal delete failed: $e');
-        });
-      }
+    if (user != null && ids.isNotEmpty) {
+      _firestore.deleteGoals(user.uid, ids).catchError((e) {
+        if (kDebugMode) debugPrint('Firestore goal bulk delete failed: $e');
+      });
     }
+
+    _goals = [];
+    notifyListeners();
+    await _saveGoals();
   }
 
   void removeGoal(String id) {
+    _deletedIds.add(id);
     _goals.removeWhere((g) => g.id == id);
     _saveGoals();
     notifyListeners();
